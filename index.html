@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting…</title>
+
+    <!-- If JS is disabled, fall back to a plain-domain redirect (no subdomain preservation). -->
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=https://dadjokes736.onrender.com/" />
+    </noscript>
+
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        padding: 2rem;
+        line-height: 1.4;
+      }
+      code {
+        background: #f3f3f3;
+        padding: 0.1rem 0.3rem;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    Redirecting…
+
+    <p>
+      If you are not redirected automatically, open:
+      <br />
+      <a id="link" href="#">(building link…)</a>
+    </p>
+
+    <script>
+      (function () {
+        // Incoming host will look like: <subdomain>.dadjokes736.onrender.com
+        // Redirect to:                 <same subdomain>.<NEW_DOMAIN>
+        //
+        // TODO: set this to your new domain (no protocol, no leading dot)
+        var NEW_DOMAIN = "dadjokes736.com";
+        var OLD_SUFFIX = ".dadjokes736.onrender.com";
+
+        var loc = window.location;
+        var host = loc.hostname.toLowerCase();
+        var sub = "";
+
+        if (host === "dadjokes736.onrender.com") {
+          sub = "";
+        } else if (host.endsWith(OLD_SUFFIX)) {
+          sub = loc.hostname.slice(0, loc.hostname.length - OLD_SUFFIX.length); // preserve original case
+        }
+
+        var targetHost = sub ? sub + "." + NEW_DOMAIN : NEW_DOMAIN;
+        var targetUrl = loc.protocol + "//" + targetHost + loc.pathname + loc.search + loc.hash;
+
+        var a = document.getElementById("link");
+        a.href = targetUrl;
+        a.textContent = targetUrl;
+
+        window.location.replace(targetUrl);
+      })();
+    </script>
+  </body>
+</html>
